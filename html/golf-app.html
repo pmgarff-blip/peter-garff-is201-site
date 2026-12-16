@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef3ef">
+  <meta name="description" content="Compare an aggressive golf shot with a safer layup using your own estimated outcomes.">
+  <title>Golf Strategy Lab | Peter Garff</title>
+  <style>
+    :root{--paper:#eef3ef;--ink:#152f28;--muted:#65746e;--line:#d2ded7;--green:#1e5142;--gold:#c78e4c;--rose:#ae6b5a;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1100px)/2))}.brand{font:700 25px var(--serif);letter-spacing:-.06em;text-decoration:none;color:var(--ink)}.brand span{color:var(--gold)}.topbar nav{display:flex;gap:26px}.topbar nav a{font-size:11px;font-weight:700;color:var(--muted);text-decoration:none;text-transform:uppercase;letter-spacing:.07em}.topbar nav a:hover{color:var(--ink)}main{width:min(1060px,calc(100% - 40px));margin:0 auto}.hero{padding:68px 0 42px;max-width:710px}.eyebrow,.label{font-size:10px;font-weight:700;letter-spacing:.17em;color:var(--gold);text-transform:uppercase}.hero h1{font:500 clamp(45px,7vw,72px)/1.02 var(--serif);letter-spacing:-.05em;margin:17px 0}.hero h1 em{color:var(--gold);font-weight:500}.hero p:last-child{font-size:15px;color:var(--muted);max-width:610px}.lab{display:grid;grid-template-columns:1fr .92fr;gap:22px;align-items:start}.controls,.result-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}.controls h2,.result-card h2{font:500 27px/1.2 var(--serif);margin:3px 0 7px}.card-note{font-size:12px;color:var(--muted);margin:0 0 25px}.control{padding:17px 0;border-top:1px solid #edf0ed}.control-head{display:flex;justify-content:space-between;gap:18px;align-items:baseline}.control label{font-size:12px;font-weight:700}.control output{font:600 16px var(--serif);color:var(--green);white-space:nowrap}.control input[type=range]{width:100%;margin:14px 0 6px;accent-color:var(--green)}.range-hints{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.presets{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.preset{border:1px solid var(--line);background:transparent;color:var(--ink);font:700 10px var(--sans);padding:10px 12px;cursor:pointer}.preset:hover,.preset:focus-visible{border-color:var(--green);background:#edf5f0}.result-card{background:var(--ink);color:white;position:sticky;top:20px}.result-card .label{color:#e6bd85}.result-card h2{font-size:31px;margin-top:7px}.result-description{color:#cfdbd5;font-size:12px;margin:0 0 25px}.score-row{display:grid;grid-template-columns:100px 1fr 48px;align-items:center;gap:11px;margin:17px 0}.score-name{font-size:11px;color:#e3ebe6}.score-value{font:500 18px var(--serif);text-align:right}.track{height:8px;background:rgba(255,255,255,.14);border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:#8bc1a3;border-radius:20px;transition:width .25s ease}.bar.layup{background:#e2b56e}.result-message{border-top:1px solid rgba(255,255,255,.18);margin-top:25px;padding-top:18px;color:#e6ebe7;font-size:12px}.threshold{margin-top:12px;font-size:11px;color:#aabcb2}.fine-print{margin:19px 0 0;color:#95a99e;font-size:10px}.how{margin:62px 0 64px;padding-top:25px;border-top:1px solid var(--line);display:grid;grid-template-columns:.6fr 1fr;gap:35px}.how h2{font:500 25px var(--serif);margin:2px 0}.how p{font-size:12px;color:var(--muted);margin:0}.bottom{min-height:68px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(24px,calc((100vw - 1100px)/2));font-size:11px;color:var(--muted)}.bottom a{color:var(--green);text-decoration:none;font-weight:700}.bottom a:hover{text-decoration:underline}
+    @media(max-width:740px){.topbar{padding:0 20px}.topbar nav{gap:14px}.topbar nav a{font-size:9px}.hero{padding:48px 0 30px}.lab{grid-template-columns:1fr}.result-card{position:static}.how{grid-template-columns:1fr;gap:12px;margin:42px 0}.bottom{padding:16px 20px;flex-wrap:wrap}.controls,.result-card{padding:22px}.score-row{grid-template-columns:88px 1fr 42px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="../index.html">PG<span>.</span></a><nav aria-label="Page navigation"><a href="practice.html">Golf page</a><a href="resume.html">Résumé</a></nav></header>
+  <main>
+    <section class="hero"><p class="eyebrow">GOLF STRATEGY LAB · A SMALL INTERACTIVE APP</p><h1>Attack the green<br>or <em>play it safe?</em></h1><p>Set your own outcome estimates and compare the expected score. This is a decision exercise, not a prediction: the best choice depends on your game and the situation.</p></section>
+    <section class="lab" aria-label="Golf strategy calculator">
+      <div class="controls">
+        <p class="label">YOUR ESTIMATES</p><h2>Set the scenario</h2><p class="card-note">Try the sample setups, then adjust the sliders to match how you play.</p>
+        <div class="control"><div class="control-head"><label for="success">Chance the attack works</label><output id="successValue" for="success">42%</output></div><input id="success" type="range" min="0" max="100" step="1" value="42"><div class="range-hints"><span>0% · rarely</span><span>100% · always</span></div></div>
+        <div class="control"><div class="control-head"><label for="goodScore">Score after a successful attack</label><output id="goodValue" for="goodScore">3.0 strokes</output></div><input id="goodScore" type="range" min="2" max="6" step="0.1" value="3"><div class="range-hints"><span>2.0 · excellent</span><span>6.0 · difficult</span></div></div>
+        <div class="control"><div class="control-head"><label for="missScore">Score after a failed attack</label><output id="missValue" for="missScore">5.5 strokes</output></div><input id="missScore" type="range" min="2" max="8" step="0.1" value="5.5"><div class="range-hints"><span>2.0 · recovery</span><span>8.0 · trouble</span></div></div>
+        <div class="control"><div class="control-head"><label for="layupScore">Expected score with a layup</label><output id="layupValue" for="layupScore">4.4 strokes</output></div><input id="layupScore" type="range" min="2" max="8" step="0.1" value="4.4"><div class="range-hints"><span>2.0 · excellent</span><span>8.0 · difficult</span></div></div>
+        <div class="presets"><button class="preset" type="button" data-preset="conservative">Short-sided approach</button><button class="preset" type="button" data-preset="open">Open par 5</button><button class="preset" type="button" data-preset="reset">Reset example</button></div>
+      </div>
+      <aside class="result-card" aria-live="polite" aria-atomic="true">
+        <p class="label">THE EXPECTED SCORE</p><h2 id="recommendation">Comparing both lines</h2><p class="result-description" id="resultDescription">Changing an estimate updates the comparison immediately.</p>
+        <div class="score-row"><span class="score-name">Attack</span><div class="track" aria-hidden="true"><div class="bar" id="attackBar"></div></div><span class="score-value" id="attackScore">—</span></div>
+        <div class="score-row"><span class="score-name">Lay up</span><div class="track" aria-hidden="true"><div class="bar layup" id="layupBar"></div></div><span class="score-value" id="layupResult">—</span></div>
+        <p class="result-message" id="resultMessage"></p><p class="threshold" id="threshold"></p><p class="fine-print">Expected score = probability-weighted average of the outcomes you entered. Lower is better.</p>
+      </aside>
+    </section>
+    <section class="how"><div><p class="label">HOW TO USE IT</p><h2>Make the assumptions yours.</h2></div><p>The attack estimate combines your success chance with the score you expect after a good or missed attempt. The layup estimate is a single average for the safer route. The calculator compares those numbers, so use your own on-course experience to set them.</p></section>
+  </main>
+  <footer class="bottom"><a href="practice.html">← Back to golf page</a><span>Peter Garff · Golf Strategy Lab</span><a href="../index.html">Professional portfolio ↗</a></footer>
+  <script>
+    const inputs = { success: document.querySelector("#success"), good: document.querySelector("#goodScore"), miss: document.querySelector("#missScore"), layup: document.querySelector("#layupScore") };
+    const outputs = { success: document.querySelector("#successValue"), good: document.querySelector("#goodValue"), miss: document.querySelector("#missValue"), layup: document.querySelector("#layupValue") };
+    const score = value => Number(value).toFixed(1);
+    function update() {
+      const chance = Number(inputs.success.value) / 100;
+      const good = Number(inputs.good.value), miss = Number(inputs.miss.value), layup = Number(inputs.layup.value);
+      const attack = chance * good + (1 - chance) * miss;
+      outputs.success.value = `${inputs.success.value}%`;
+      outputs.good.value = `${score(good)} strokes`; outputs.miss.value = `${score(miss)} strokes`; outputs.layup.value = `${score(layup)} strokes`;
+      document.querySelector("#attackScore").textContent = score(attack); document.querySelector("#layupResult").textContent = score(layup);
+      document.querySelector("#attackBar").style.width = `${Math.max(8, 100 - ((attack - 2) / 6) * 100)}%`;
+      document.querySelector("#layupBar").style.width = `${Math.max(8, 100 - ((layup - 2) / 6) * 100)}%`;
+      const gap = Math.abs(attack - layup), recommendation = document.querySelector("#recommendation"), message = document.querySelector("#resultMessage");
+      if (gap < 0.05) { recommendation.textContent = "It’s a toss-up"; document.querySelector("#resultDescription").textContent = "Both choices have nearly the same expected score with these assumptions."; message.textContent = "The numbers are close. Comfort, lie, and where a miss ends up may decide it."; }
+      else if (attack < layup) { recommendation.textContent = "Attack the green"; document.querySelector("#resultDescription").textContent = `Your attack estimate is ${score(gap)} strokes lower on average.`; message.textContent = "The aggressive line has the lower expected score in this scenario."; }
+      else { recommendation.textContent = "Play the layup"; document.querySelector("#resultDescription").textContent = `The safer line is ${score(gap)} strokes lower on average.`; message.textContent = "The layup has the lower expected score in this scenario."; }
+      const denominator = miss - good;
+      if (denominator > 0) { const breakEven = (miss - layup) / denominator; document.querySelector("#threshold").textContent = breakEven <= 0 ? "With these estimates, the attack is already favorable even at a low success rate." : breakEven >= 1 ? "With these estimates, the layup remains favorable even with a very high success rate." : `Break-even attack success chance: ${Math.round(breakEven * 100)}%.`; }
+      else document.querySelector("#threshold").textContent = "For a useful break-even point, set the successful outcome below the failed outcome.";
+    }
+    Object.values(inputs).forEach(input => input.addEventListener("input", update));
+    const presets = { conservative: { success: 28, good: 3.0, miss: 6.4, layup: 4.2 }, open: { success: 58, good: 3.2, miss: 4.8, layup: 4.6 }, reset: { success: 42, good: 3.0, miss: 5.5, layup: 4.4 } };
+    document.querySelectorAll("[data-preset]").forEach(button => button.addEventListener("click", () => { Object.entries(presets[button.dataset.preset]).forEach(([key, value]) => { inputs[key].value = value; }); update(); }));
+    update();
+  </script>
+</body>
+</html>

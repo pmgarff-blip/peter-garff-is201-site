@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Coastal golf hole illustration</title>
+  <desc id="desc">A green perched on a low bluff above blue Pacific water, with a flag, cliffs, and soft coastal sky.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dbe9e7"/><stop offset="1" stop-color="#f4ead7"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#5c9690"/><stop offset="1" stop-color="#194d50"/></linearGradient>
+    <linearGradient id="cliff" x2="0" y2="1"><stop stop-color="#d7bd91"/><stop offset="1" stop-color="#997d5f"/></linearGradient>
+    <linearGradient id="turf" x2="0" y2="1"><stop stop-color="#719276"/><stop offset="1" stop-color="#355a45"/></linearGradient>
+  </defs>
+  <rect width="1200" height="650" fill="url(#sky)"/>
+  <circle cx="910" cy="119" r="50" fill="#f4d59e" opacity=".6"/>
+  <path d="M0 302 Q150 280 298 301 T610 288 T900 301 T1200 279 V650 H0Z" fill="url(#sea)"/>
+  <path d="M0 342 Q118 326 239 344 T474 341 T714 347 T962 338 T1200 348" fill="none" stroke="#b7d0c5" stroke-width="4" opacity=".48"/>
+  <path d="M0 422 Q130 405 270 423 T550 418 T810 427 T1085 414 T1200 421" fill="none" stroke="#b7d0c5" stroke-width="3" opacity=".35"/>
+  <path d="M0 246 L160 210 292 229 390 202 496 241 570 232 648 277 719 283 784 313 845 337 863 403 819 452 753 479 690 475 647 505 558 492 488 519 401 504 327 482 240 489 176 457 104 446 0 465Z" fill="url(#cliff)"/>
+  <path d="M0 242 L154 208 286 225 390 199 497 236 568 227 648 271 724 278 788 309 842 332 820 352 750 341 689 322 617 323 547 295 472 293 405 275 328 286 252 267 167 278 88 260 0 272Z" fill="url(#turf)"/>
+  <path d="M620 278 Q708 256 782 288 Q820 303 842 332 Q817 349 779 345 Q716 339 679 315Z" fill="#82a779"/>
+  <path d="M725 294 Q762 281 797 300 Q819 311 828 329 Q796 338 768 327 Q745 319 725 294Z" fill="#9cb883"/>
+  <path d="M788 294 V228" stroke="#f3efe5" stroke-width="4"/>
+  <path d="M790 230 L841 245 790 260Z" fill="#b45b4d"/>
+  <ellipse cx="790" cy="296" rx="7" ry="3" fill="#233e32"/>
+  <path d="M76 233 q18 -17 37 0 q-18 -8 -37 0 M125 216 q16 -15 32 0 q-16 -7 -32 0 M1055 235 q17 -16 35 0 q-17 -7 -35 0" fill="none" stroke="#849c95" stroke-width="3" stroke-linecap="round"/>
+  <path d="M0 556 Q150 530 301 555 T600 550 T900 557 T1200 541 V650 H0Z" fill="#163f43" opacity=".55"/>
+  <rect x="31" y="30" width="1138" height="590" fill="none" stroke="#f5f3eb" stroke-width="2" opacity=".7"/>
+</svg>

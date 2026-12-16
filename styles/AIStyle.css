@@ -1,0 +1,293 @@
+/* resume.css
+   Stylesheet for the Resume page (Peter Garff).
+   Works with the "common" class pattern: header, leftmenu, mainbody, rightmenu, footer.
+   Load it after styles.css and layoutstyles.css so these rules take precedence. */
+
+:root {
+    --byu-navy: #002e5d;
+    --byu-blue: #0062b8;
+    --byu-light: #f4f7fb;
+    --text: #1d2733;
+    --muted: #5b6776;
+    --header-height: 132px;
+    --side-width: 200px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding-top: var(--header-height);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--byu-light);
+}
+
+/* ---------- Header ---------- */
+
+.common.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 28px;
+    background: var(--byu-navy);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.subheader {
+    font-size: 1rem;
+}
+
+.subheader a {
+    color: #fff;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.subheader a:hover,
+.subheader a:focus {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.common.header img {
+    height: 100px;
+    width: auto;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- Left menu (section links) ---------- */
+
+.common.leftmenu {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    bottom: 0;
+    width: var(--side-width);
+    padding: 28px 20px;
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid #dfe5ee;
+}
+
+.common.leftmenu a {
+    display: block;
+    padding: 6px 10px;
+    margin-bottom: 4px;
+    color: var(--byu-blue);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.common.leftmenu a:hover,
+.common.leftmenu a:focus {
+    background: var(--byu-light);
+    color: var(--byu-navy);
+}
+
+/* ---------- Main body ---------- */
+
+.common.mainbody {
+    margin: 0 calc(var(--side-width) + 24px) 0 calc(var(--side-width) + 24px);
+    padding: 32px 36px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    min-height: 60vh;
+}
+
+.justify {
+    text-align: justify;
+    color: var(--muted);
+    font-style: italic;
+    border-left: 4px solid var(--byu-blue);
+    padding: 8px 16px;
+    background: var(--byu-light);
+    border-radius: 0 6px 6px 0;
+}
+
+.common.mainbody ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: section;
+}
+
+.common.mainbody > ol > li {
+    margin-bottom: 28px;
+}
+
+.resumeHeader {
+    display: inline-block;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--byu-navy);
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+}
+
+.underline {
+    text-decoration: none;
+    border-bottom: 3px solid var(--byu-blue);
+    padding-bottom: 2px;
+}
+
+.common.mainbody ul {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+}
+
+.common.mainbody li ul li {
+    margin-bottom: 4px;
+}
+
+/* Scroll offset so section jumps are not hidden behind the fixed header */
+.common.mainbody > ol > li,
+.common.mainbody li[id] {
+    scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+/* ---------- Right menu (name and title card) ---------- */
+
+.common.rightmenu {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    width: var(--side-width);
+    padding: 28px 20px;
+    background: #fff;
+    border-left: 1px solid #dfe5ee;
+    color: var(--muted);
+}
+
+.common.rightmenu h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--byu-navy);
+}
+
+.common.rightmenu h4 {
+    margin: 4px 0 12px 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--byu-blue);
+}
+
+/* ---------- Footer ---------- */
+
+.common.footer {
+    margin-top: 32px;
+    margin-left: var(--side-width);
+    margin-right: var(--side-width);
+    padding: 16px 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-top: 1px solid #dfe5ee;
+}
+
+.common.footer a {
+    color: var(--byu-blue);
+    text-decoration: none;
+}
+
+.common.footer a:hover {
+    text-decoration: underline;
+}
+
+/* Back-to-top link near the bottom of the page */
+a[href="#top"] {
+    display: inline-block;
+    margin: 16px 36px;
+    color: var(--byu-blue);
+    font-weight: 600;
+}
+
+/* ---------- Small screens: stack everything ---------- */
+
+@media (max-width: 800px) {
+    :root {
+        --header-height: auto;
+    }
+
+    body {
+        padding-top: 0;
+    }
+
+    .common.header {
+        position: static;
+        flex-direction: column;
+        height: auto;
+        padding: 16px;
+        text-align: center;
+    }
+
+    .common.leftmenu,
+    .common.rightmenu {
+        position: static;
+        width: auto;
+        border: none;
+        border-bottom: 1px solid #dfe5ee;
+    }
+
+    .common.leftmenu {
+        text-align: center;
+    }
+
+    .common.mainbody {
+        margin: 16px;
+        padding: 20px;
+    }
+
+    .common.footer {
+        margin: 0;
+    }
+
+    a[href="#top"] {
+        margin: 16px 20px;
+    }
+}
+
+/* ---------- Print: keep it to a clean one-column resume ---------- */
+
+@media print {
+    body {
+        padding-top: 0;
+        background: #fff;
+    }
+
+    .common.header,
+    .common.leftmenu,
+    .common.rightmenu,
+    a[href="#top"] {
+        display: none;
+    }
+
+    .common.mainbody {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .common.footer {
+        margin: 0;
+    }
+}
